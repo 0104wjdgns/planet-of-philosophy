@@ -496,8 +496,7 @@
     var mLabel = m.label || (m.source ? "함께 읽은 책" : "곁에 두는 참고");
     app.appendChild(progress([n("span", { text: "질문 " }), lat(String(qi + 1)), n("span", { text: " · " + mLabel })], pct));
     app.appendChild(n("div", { class: "m-head" }, [
-      n("p", { class: "eyebrow m-eyebrow" }, [n("span", { text: "질문 " }), lat(String(qi + 1)), n("span", { text: " · " + mLabel })]),
-      n("p", { class: "m-intro", text: "방금 남긴 생각 옆에, 이 질문과 이어지는 그림과 문장을 놓아 둘게요." })
+      n("p", { class: "eyebrow m-eyebrow" }, [n("span", { text: "질문 " }), lat(String(qi + 1)), n("span", { text: " · " + mLabel })])
     ]));
     var paper = n("article", { class: "paper" + (instant ? "" : " unfold") });
     app.appendChild(n("div", { class: "paper-stage" }, [paper]));

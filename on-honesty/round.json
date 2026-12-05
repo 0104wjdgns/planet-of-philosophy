@@ -8,12 +8,12 @@
   "intro": {
     "coreLabel": "핵심 질문",
     "coreQuestionLines": [
-      "사랑받고 싶은 마음과",
-      "나로 살고 싶은 마음 사이,",
-      "우리는 어디까지 나를 숨기고",
-      "무엇을 걸고 솔직해질까요?"
+      "상처받지 않으려 숨겨 온 것과",
+      "상처를 무릅쓰고 꺼낸 것 사이,",
+      "나다운 삶을 지키는 용기는",
+      "어디서 올까요?"
     ],
-    "sub": "하고 싶은 말을 삼킨 날도, 해 버린 말이 마음에 남은 날도 있었을 거예요. 오늘은 솔직함이 옳은지 가리기보다, 우리가 어디서 말하고 어디서 멈추는지, 그 자리에 무엇이 있는지를 함께 들여다봐요. 정답이 아니라 서로의 색을 듣는 자리예요."
+    "sub": "상처받지 않으려고 말을 삼킨 날도, 상처를 무릅쓰고 마음을 꺼낸 날도 있었을 거예요. 오늘은 무엇이 옳은지 가리기보다, 우리가 무엇을 지키려고 상처를 피하고 무엇 때문에 다시 나서는지를 함께 들여다봐요. 정답이 아니라 서로의 색을 듣는 자리예요."
   },
   "object": {
     "name": "살짝 열린 문",
@@ -29,98 +29,134 @@
   "materialNote": "다른 분들이 답변을 작성할 때까지 함께 기다려주시면 감사하겠습니다!",
   "questions": [
     {
-      "text": "**솔직함**을 한 문장으로 정의한다면?",
-      "short": "나에게 솔직함이란",
-      "hint": "비유, 이미지, 한 단어도 좋아요.",
+      "text": "**상처**를 한 문장으로 정의한다면?",
+      "short": "나에게 상처란",
+      "hint": "(흉터, 성장통, 깨진 유리처럼 비유해도 좋아요.)",
       "fields": [
-        { "label": "① 나에게 솔직함이란", "placeholder": "솔직함이란 …" },
-        { "label": "② 왜 그렇게 보나요?" }
+        {
+          "label": "① 나에게 상처란",
+          "placeholder": "상처란 …"
+        },
+        {
+          "label": "② 왜 그렇게 보나요?"
+        }
       ],
       "material": {
         "img": "materials/q1.jpg",
         "txt": "materials/q1.txt",
-        "credit": { "text": "빌헬름 하메르스회이 「햇빛 속에 춤추는 먼지」 1900 · 퍼블릭 도메인 · Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Hammersh%C3%B8i_Dust_motes_dancing.jpg" }
+        "credit": {
+          "text": "빌헬름 하메르스회이 「햇빛 속에 춤추는 먼지」 1900 · 퍼블릭 도메인 · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Hammersh%C3%B8i_Dust_motes_dancing.jpg"
+        }
       }
     },
     {
-      "text": "당신의 정의를 가장 잘 보여 주는 **장면** 하나를 들려주세요.",
-      "short": "삼킨 말, 해 버린 말",
-      "hint": "끝내 삼킨 말이어도, 해 버린 말이어도 좋아요. 나눌 수 있는 만큼만 이야기해 주세요.",
+      "lead": "상처받지 않으려고 우리는 때로 마음을 숨기고, 관계를 미루고, 도전을 내려놓아요.",
+      "text": "상처받지 않으려고 **피하거나** 내려놓았던 것 하나를 들려주세요.",
+      "short": "피하고 싶었던 상처",
+      "hint": "(거절, 실패, 남의 평가, 자존심을 떠올려 보세요.)",
       "fields": [
-        { "label": "① 그 장면", "placeholder": "누구에게 건넨(혹은 삼킨) 어떤 말이었는지" },
-        { "label": "② 그때 나는 무엇을 지키고 있었나요?" }
+        {
+          "label": "① 그 장면"
+        },
+        {
+          "label": "② 그때 나는 무엇을 지키고 싶었나요?"
+        }
       ],
       "material": {
         "img": "materials/q2.jpg",
         "txt": "materials/q2.txt",
-        "credit": { "text": "에드윈 오스틴 애비 「리어왕, 1막 1장」 1898 · 퍼블릭 도메인 · Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Edwin_Austin_Abbey_King_Lear,_Act_I,_Scene_I_The_Metropolitan_Museum_of_Art.jpg" }
+        "credit": {
+          "text": "에드윈 오스틴 애비 「리어왕, 1막 1장」 1898 · 퍼블릭 도메인 · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Edwin_Austin_Abbey_King_Lear,_Act_I,_Scene_I_The_Metropolitan_Museum_of_Art.jpg"
+        }
       }
     },
     {
-      "text": "이 장면들 가운데 내 말이 가장 쉽게 **멈추는** 곳과, 비교적 쉽게 나오는 곳은 어디인가요?",
-      "short": "말이 멈추는 자리",
-      "hint": "배려와 자기검열, 솔직함과 무례함 사이 어디쯤에서 내 말이 멈추는지 떠올려 보세요.",
-      "scenes": [
-        "회사 · 팀장이 공들인 기획안이 내 눈엔 허점투성이일 때",
-        "친구 · 들뜬 얼굴로 소개한 새 연인이 영 미덥지 않을 때",
-        "가족 · 명절 밥상에서 “요즘 뭐 하고 지내니?”를 들을 때",
-        "연인 · 무심코 들은 한마디가 며칠째 마음에 걸릴 때",
-        "온라인 · 단톡방에서 모두가 웃는 농담이 나만 불편할 때"
-      ],
+      "text": "상처받지 않으려던 마음 때문에 누군가에게 **솔직하지** 못했던 장면이 있나요?",
+      "short": "나를 지키던 방패",
+      "hint": "(마음에 없는 말, 침묵, 거리 두기, 가면 쓰기. 배려와 자기방어가 갈라지는 지점도 함께 떠올려 보세요.)",
       "fields": [
-        { "label": "① 말이 멈추는 장면과 쉽게 나오는 장면", "placeholder": "목록에 없는 장면이어도 좋아요" },
-        { "label": "② 그 차이는 어디서 올까요?" }
+        {
+          "label": "① 그 장면"
+        },
+        {
+          "label": "② 나를 지키려던 그 행동은 상대에게 어떻게 닿았을까요?"
+        }
       ],
       "material": {
         "img": "materials/q3.jpg",
         "txt": "materials/q3.txt",
-        "credit": { "text": "에드가 드가 「카페에서(압생트)」 1875–76 · 퍼블릭 도메인 · Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_In_a_Caf%C3%A9_-_Google_Art_Project.jpg" }
+        "credit": {
+          "text": "에드가 드가 「카페에서(압생트)」 1875–76 · 퍼블릭 도메인 · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_In_a_Caf%C3%A9_-_Google_Art_Project.jpg"
+        }
       }
     },
     {
-      "quote": { "text": "자유란 타인에게 미움을 받는 것이다.", "by": "기시미 이치로 · 고가 후미타케 · 『미움받을 용기』" },
-      "text": "이 문장이 들어맞았던, 혹은 **빗나갔던** 나의 장면은 무엇인가요?",
-      "short": "미움받을 자유",
-      "hint": "모두에게 사랑받고 싶었던 순간, 누군가 나를 싫어한다는 걸 알게 된 순간을 떠올려 보세요.",
+      "text": "상처받을 수 있다는 걸 알면서도 **진심**을 건네거나 도전했던 장면을 들려주세요.",
+      "short": "상처받을 용기",
+      "hint": "(고백, 사과, 솔직한 의견, 실패를 감수한 도전이어도 좋아요.)",
       "fields": [
-        { "label": "① 들어맞았던, 혹은 빗나갔던 나의 장면" },
-        { "label": "② 그 장면을 겪은 내가 이 문장을 고쳐 쓰거나 한 줄을 덧붙인다면?" }
+        {
+          "label": "① 그 장면"
+        },
+        {
+          "label": "② 그럼에도 움직일 수 있었던 건 무엇 덕분이었나요?"
+        }
       ],
       "material": {
         "img": "materials/q4.jpg",
         "txt": "materials/q4.txt",
-        "credit": { "text": "카스파르 다비트 프리드리히 「안개 바다 위의 방랑자」 1817년경 · 퍼블릭 도메인 · Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg" }
+        "credit": {
+          "text": "카스파르 다비트 프리드리히 「안개 바다 위의 방랑자」 1817년경 · 퍼블릭 도메인 · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg"
+        }
       }
     },
     {
-      "lead": "메시지는 지웠다 다시 쓸 수 있고, 읽고도 답하지 않을 수 있는 시대예요. 말을 고를 시간이 넉넉해진 만큼, 삼키기도 쉬워졌어요.",
-      "text": "상처받을 수 있다는 걸 알면서도 꺼내고 싶은 **진심**은 무엇이고, 누구에게 건네고 싶나요?",
-      "short": "두려움을 안고 건네는 말",
-      "hint": "말을 삼키기 직전, 나만 아는 신호를 떠올려 보면 도움이 돼요.",
+      "lead": "상처받지 않는 삶은 없을지도 몰라요. 그리고 상처받을 용기가 늘 참고 견디는 것만은 아니에요. 나를 해치는 관계에서 걸어 나오는 것도, 솔직해지는 것도, 실패를 알면서 도전하는 것도 용기일 수 있어요.",
+      "text": "다음에 상처받을 수 있는 순간이 오면, 나는 어떤 **용기**를 내고 싶나요?",
+      "short": "나에게 맞는 용기의 모양",
+      "hint": "(버티는 용기, 떠나는 용기, 말하는 용기 가운데 나에게 맞는 모양을 떠올려 보세요.)",
       "fields": [
-        { "label": "① 꺼내고 싶은 진심, 그리고 건네고 싶은 사람" },
-        { "label": "② 그 말을 건네기(혹은 아껴 두기) 위해 이번 주에 해 볼 작은 실천 하나는?" }
+        {
+          "label": "① 내고 싶은 용기"
+        },
+        {
+          "label": "② 그 용기를 위해 이번 주에 해 볼 작은 실천 하나는?"
+        }
       ],
       "material": {
         "img": "materials/q5.jpg",
         "txt": "materials/q5.txt",
-        "credit": { "text": "요하네스 페르메이르 「편지 쓰는 여인과 하녀」 1670년경 · 퍼블릭 도메인 · Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Lady_Writing_a_Letter_with_Her_Maid_-_WGA24696.jpg" }
+        "credit": {
+          "text": "요하네스 페르메이르 「편지 쓰는 여인과 하녀」 1670년경 · 퍼블릭 도메인 · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Lady_Writing_a_Letter_with_Her_Maid_-_WGA24696.jpg"
+        }
       }
     },
     {
-      "text": "오늘 다듬어진, 솔직함과 두려움에 대한 나의 **철학** 한 줄은?",
+      "text": "오늘 다듬어진, 상처받을 용기에 대한 나의 **철학** 한 줄은?",
       "short": "나의 철학 한 줄과 이어지는 질문",
-      "hint": "심오하지 않아도 좋아요.",
+      "hint": "(심오하지 않아도 좋아요.)",
       "finale": true,
       "fields": [
-        { "label": "① 나의 철학 한 줄", "placeholder": "앞으로 지니고 싶은 태도여도 좋아요" },
-        { "label": "② 모두에게 던지고 싶은 이어지는 질문" }
+        {
+          "label": "① 나의 철학 한 줄",
+          "placeholder": "상처를 무릅쓰고라도 지키고 싶은 것이어도 좋아요"
+        },
+        {
+          "label": "② 모두에게 혹은 나에게 던지고 싶은 이어지는 질문"
+        }
       ],
       "material": {
-        "label": "오늘 곁에 둔 문장들",
         "img": "materials/q6.jpg",
         "txt": "materials/q6.txt",
-        "credit": { "text": "빌헬름 하메르스회이 「흰 문들, 열린 문들」 1905 · 퍼블릭 도메인 · Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Vilhelm_Hammersh%C3%B8i-_Wei%C3%9Fe_T%C3%BCren,_offene_T%C3%BCren,_1905.jpg" }
+        "credit": {
+          "text": "빌헬름 하메르스회이 「흰 문들, 열린 문들」 1905 · 퍼블릭 도메인 · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Vilhelm_Hammersh%C3%B8i-_Wei%C3%9Fe_T%C3%BCren,_offene_T%C3%BCren,_1905.jpg"
+        }
       }
     }
   ],
