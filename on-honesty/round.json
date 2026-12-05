@@ -1,0 +1,130 @@
+{
+  "title": "솔직함과 두려움",
+  "date": "2026.12.05",
+  "colors": {
+    "main": "#14302e",
+    "point": "#d9b46a"
+  },
+  "intro": {
+    "coreLabel": "핵심 질문",
+    "coreQuestionLines": [
+      "사랑받고 싶은 마음과",
+      "나로 살고 싶은 마음 사이,",
+      "우리는 어디까지 나를 숨기고",
+      "무엇을 걸고 솔직해질까요?"
+    ],
+    "sub": "하고 싶은 말을 삼킨 날도, 해 버린 말이 마음에 남은 날도 있었을 거예요. 오늘은 솔직함이 옳은지 가리기보다, 우리가 어디서 말하고 어디서 멈추는지, 그 자리에 무엇이 있는지를 함께 들여다봐요. 정답이 아니라 서로의 색을 듣는 자리예요."
+  },
+  "object": {
+    "name": "살짝 열린 문",
+    "strokes": [
+      "M56 180 L56 28 L144 28 L144 180",
+      "M28 180 L172 180",
+      "M56 28 L116 38 L116 170 L56 180",
+      "M68 52 L104 58 L104 104 L68 101 Z M68 116 L104 118 L104 154 L68 160 Z",
+      "M105.5 112 A3.5 3.5 0 1 1 112.5 112 A3.5 3.5 0 1 1 105.5 112",
+      "M130 34 L130 176 M118 180 L102 198 M142 180 L162 198"
+    ]
+  },
+  "materialNote": "다른 분들이 답변을 작성할 때까지 함께 기다려주시면 감사하겠습니다!",
+  "questions": [
+    {
+      "text": "**솔직함**을 한 문장으로 정의한다면? 왜 그렇게 보나요?",
+      "short": "나에게 솔직함이란",
+      "hint": "비유, 이미지, 한 단어도 좋아요.",
+      "fields": [
+        { "label": "① 나에게 솔직함이란", "placeholder": "솔직함이란 …" },
+        { "label": "② 그렇게 보는 이유" }
+      ],
+      "material": {
+        "img": "materials/q1.jpg",
+        "txt": "materials/q1.txt",
+        "credit": { "text": "빌헬름 하메르스회이 「햇빛 속에 춤추는 먼지」 1900 · 퍼블릭 도메인 · Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Hammersh%C3%B8i_Dust_motes_dancing.jpg" }
+      }
+    },
+    {
+      "text": "당신의 정의를 가장 잘 보여 주는 **장면** 하나를 들려주세요.",
+      "short": "삼킨 말, 해 버린 말",
+      "hint": "끝내 삼킨 말이어도, 해 버린 말이어도 좋아요. 나눌 수 있는 만큼만 이야기해 주세요.",
+      "fields": [
+        { "label": "① 그 장면 — 누구에게, 어떤 말이었나요?" },
+        { "label": "② 그때 나는 무엇을 지키고 있었나요?" }
+      ],
+      "material": {
+        "img": "materials/q2.jpg",
+        "txt": "materials/q2.txt",
+        "credit": { "text": "에드윈 오스틴 애비 「리어왕, 1막 1장」 1898 · 퍼블릭 도메인 · Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Edwin_Austin_Abbey_King_Lear,_Act_I,_Scene_I_The_Metropolitan_Museum_of_Art.jpg" }
+      }
+    },
+    {
+      "text": "이 장면들 가운데 내 말이 가장 쉽게 **멈추는** 곳과, 비교적 쉽게 나오는 곳은 어디인가요?",
+      "short": "말이 멈추는 자리",
+      "scenes": [
+        "회사 · 팀장이 공들인 기획안이 내 눈엔 허점투성이일 때",
+        "친구 · 들뜬 얼굴로 소개한 새 연인이 영 미덥지 않을 때",
+        "가족 · 명절 밥상에서 “요즘 뭐 하고 지내니?”를 들을 때",
+        "연인 · 무심코 들은 한마디가 며칠째 마음에 걸릴 때",
+        "온라인 · 단톡방에서 모두가 웃는 농담이 나만 불편할 때"
+      ],
+      "fields": [
+        { "label": "① 말이 멈추는 장면과 쉽게 나오는 장면", "placeholder": "목록에 없는 장면이어도 좋아요" },
+        { "label": "② 그 차이는 어디서 올까요?" },
+        { "label": "③ 나에게 배려와 자기검열, 솔직함과 무례함을 가르는 선은 어디쯤인가요?" }
+      ],
+      "material": {
+        "img": "materials/q3.jpg",
+        "txt": "materials/q3.txt",
+        "credit": { "text": "에드가 드가 「카페에서(압생트)」 1875–76 · 퍼블릭 도메인 · Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_In_a_Caf%C3%A9_-_Google_Art_Project.jpg" }
+      }
+    },
+    {
+      "quote": { "text": "자유란 타인에게 미움을 받는 것이다.", "by": "기시미 이치로 · 고가 후미타케 · 『미움받을 용기』" },
+      "text": "이 문장이 들어맞았던, 혹은 **빗나갔던** 나의 장면은 무엇인가요?",
+      "short": "미움받을 자유",
+      "hint": "모두에게 사랑받고 싶었던 순간, 누군가 나를 싫어한다는 걸 알게 된 순간을 떠올려 보세요.",
+      "fields": [
+        { "label": "① 들어맞았던, 혹은 빗나갔던 나의 장면" },
+        { "label": "② 그 장면을 겪은 내가 이 문장을 고쳐 쓰거나 한 줄을 덧붙인다면?" }
+      ],
+      "material": {
+        "img": "materials/q4.jpg",
+        "txt": "materials/q4.txt",
+        "credit": { "text": "카스파르 다비트 프리드리히 「안개 바다 위의 방랑자」 1817년경 · 퍼블릭 도메인 · Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg" }
+      }
+    },
+    {
+      "lead": "메시지는 지웠다 다시 쓸 수 있고, 읽고도 답하지 않을 수 있는 시대예요. 말을 고를 시간이 넉넉해진 만큼, 삼키기도 쉬워졌어요.",
+      "text": "상처받을 수 있다는 걸 알면서도 꺼내고 싶은 **진심**은 무엇이고, 누구에게 건네고 싶나요?",
+      "short": "두려움을 안고 건네는 말",
+      "fields": [
+        { "label": "① 꺼내고 싶은 진심, 그리고 건네고 싶은 사람" },
+        { "label": "② 말을 삼키기 직전, 나만 아는 신호는?" },
+        { "label": "③ 두려움을 안은 채로 그 말을 건네는(혹은 아껴 두는) 나만의 방법, 그리고 이번 주에 해 볼 작은 실천 하나는?" }
+      ],
+      "material": {
+        "img": "materials/q5.jpg",
+        "txt": "materials/q5.txt",
+        "credit": { "text": "요하네스 페르메이르 「편지 쓰는 여인과 하녀」 1670년경 · 퍼블릭 도메인 · Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Lady_Writing_a_Letter_with_Her_Maid_-_WGA24696.jpg" }
+      }
+    },
+    {
+      "text": "오늘 다듬어진, 솔직함과 두려움에 대한 나의 **철학** 한 줄은?",
+      "short": "나의 철학 한 줄과 이어지는 질문",
+      "hint": "심오하지 않아도 좋아요.",
+      "finale": true,
+      "fields": [
+        { "label": "① 나의 철학 한 줄", "placeholder": "앞으로 지니고 싶은 태도여도 좋아요" },
+        { "label": "② 모두에게 던지고 싶은 이어지는 질문" }
+      ],
+      "material": {
+        "label": "오늘 곁에 둔 문장들",
+        "img": "materials/q6.jpg",
+        "txt": "materials/q6.txt",
+        "credit": { "text": "빌헬름 하메르스회이 「흰 문들, 열린 문들」 1905 · 퍼블릭 도메인 · Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Vilhelm_Hammersh%C3%B8i-_Wei%C3%9Fe_T%C3%BCren,_offene_T%C3%BCren,_1905.jpg" }
+      }
+    }
+  ],
+  "closing": {
+    "text": "이것으로 철학의 별 《솔직함과 두려움》 토론을 마치겠습니다!\n함께 자리해주셔서 감사합니다!"
+  }
+}
