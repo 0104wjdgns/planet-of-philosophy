@@ -1,0 +1,167 @@
+{
+  "title": "사랑의 이중성",
+  "date": "2026.12.12",
+  "colors": {
+    "main": "#1b3a28",
+    "point": "#ec8aa4"
+  },
+  "intro": {
+    "coreLabel": "핵심 질문",
+    "coreQuestionLines": [
+      "사랑은 우리를",
+      "행복하게도, 아프게도 해요.",
+      "그렇다면 사랑은",
+      "우리에게 무엇일까요?"
+    ],
+    "sub": "『슬픈 짐승』을 읽은 한 분이 제안한 주제예요. 사랑하면 행복하지만, 사랑 때문에 가장 아프기도 해요. 오늘은 각자 겪은 사랑의 두 얼굴을 꺼내 놓고, 사랑이 우리에게 무엇인지 편하게 이야기해 봐요."
+  },
+  "source": "모니카 마론 『슬픈 짐승』",
+  "object": {
+    "name": "줄기에 가시 돋은 장미",
+    "strokes": [
+      "M100 122 C 103 142 96 166 100 194",
+      "M100 122 C 91 123 83 127 78 134 M100 122 C 109 123 117 127 122 134 M99.5 162 C 85 150 68 151 58 160 C 70 170 87 170 99.5 162 M68 162 C 78 160 88 160 99.5 162",
+      "M101.2 140 L111 134 L101.8 132.5 M98.6 156 L88.5 151.5 L98.8 149.5 M99.4 178 L109 174 L100 171",
+      "M63 74 C 59 102 78 122 100 122 C 122 122 141 102 137 74 M63 74 C 67 60 80 54 92 59 M137 74 C 133 60 120 54 108 59",
+      "M64 86 C 80 92 98 104 116 116 M136 84 C 124 90 112 98 104 108 M78 64 C 86 53 106 51 116 59",
+      "M102 80 C 96 80 94 73 101 71 C 109 69 112 79 106 85 C 99 91 88 86 88 76 C 88 67 99 62 108 65"
+    ]
+  },
+  "materialNote": "다른 분들이 답변을 작성할 때까지 함께 기다려주시면 감사하겠습니다!",
+  "questions": [
+    {
+      "text": "지금 떠오르는 대로, **사랑**을 한 문장으로 정의해 본다면?",
+      "short": "사랑이란",
+      "hint": "(비유나 한 단어도 좋아요. 이미지여도 좋고, 색깔이어도 좋고, 떠오르는 곡을 적으셔도 좋아요.)",
+      "fields": [
+        {
+          "label": "① 나에게 사랑이란",
+          "placeholder": "사랑은 …"
+        },
+        {
+          "label": "② 왜 그렇게 생각하나요?"
+        }
+      ],
+      "material": {
+        "img": "materials/q1.jpg",
+        "txt": "materials/q1.txt",
+        "credit": {
+          "text": "카스파르 다비트 프리드리히 「달을 바라보는 남자와 여자」 1824년경 · 퍼블릭 도메인 · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Mann_und_Frau_in_Betrachtung_des_Mondes_(um_1824).jpg"
+        }
+      }
+    },
+    {
+      "text": "하나의 사랑 안에서 사랑의 **양면성**을 느꼈던, 떠오르는 장면 하나를 들려주세요.",
+      "short": "사랑의 양면성",
+      "hint": "(행복과 고통, 주고 싶음과 갖고 싶음, 자유와 구속, 사랑과 미움, 나를 넓힘과 나를 잃음. 연인, 가족, 친구, 반려동물, 어떤 사랑이든 좋아요. 그때의 마음도 함께 꺼내 와 주세요.)",
+      "fields": [
+        {
+          "label": "① 그 장면"
+        },
+        {
+          "label": "② 그때 나는 왜 그랬을까요?"
+        }
+      ],
+      "material": {
+        "img": "materials/q2.jpg",
+        "txt": "materials/q2.txt",
+        "credit": {
+          "text": "에드바르 뭉크 「이별」 1896 · 퍼블릭 도메인 · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Separation_-_Google_Art_Project.jpg"
+        }
+      }
+    },
+    {
+      "text": "사랑은 왜 이런 **양면성**을 가지고 있을까요?",
+      "short": "사랑은 왜, 인간은 왜",
+      "hint": "(그렇다, 아니다, 그 사이 어디든 그 이유도 함께 들려주세요.)",
+      "fields": [
+        {
+          "label": "① 사랑이 양면성을 가진 이유"
+        },
+        {
+          "label": "② 그럼에도 인간은 사랑할 수밖에 없다고 생각하시나요?"
+        }
+      ],
+      "material": {
+        "img": "materials/q3.jpg",
+        "txt": "materials/q3.txt",
+        "credit": {
+          "text": "카스파르 다비트 프리드리히 「창가의 여인」 1822 · 퍼블릭 도메인 · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Frau_am_Fenster_-_Google_Art_Project.jpg"
+        }
+      }
+    },
+    {
+      "text": "사랑의 **어두운 얼굴**(집착, 구속, 미움, 나를 잃음 등)도 사랑의 일부일까요, 아니면 사랑이 아닌 다른 것일까요?",
+      "short": "사랑의 경계",
+      "fields": [
+        {
+          "label": "① 나의 생각"
+        },
+        {
+          "label": "② 내가 생각하는 '사랑'과 '사랑이 아닌 것'의 경계는 어디인가요?"
+        }
+      ],
+      "material": {
+        "img": "materials/q4.jpg",
+        "txt": "materials/q4.txt",
+        "credit": {
+          "text": "샤퓌, 피에르조제프 르두테 원화 「캄차카 장미」 『장미』 1817–1824 · 퍼블릭 도메인 · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Chapuy,_after_Pierre-_Joseph_Redout%C3%A9_-_Kamtschatka_Rose_(Rosa_Kamtschatica),_from_Redout%C3%A9,_%22_Les_Roses%22,_Paris,_1817%E2%80%931824)_-_Google_Art_Project.jpg"
+        }
+      }
+    },
+    {
+      "text": "지금의 우리는 사랑의 양면성을 어떻게 **바라보고**, 어떻게 대하면 좋을까요?",
+      "short": "양면성을 바라보는 눈",
+      "hint": "(받아들이기, 다스리기, 그냥 두기, 비유나 이미지도 좋아요.)",
+      "fields": [
+        {}
+      ],
+      "material": {
+        "img": "materials/q5.jpg",
+        "txt": "materials/q5.txt",
+        "credit": {
+          "text": "에드바르 뭉크 「두 사람, 외로운 이들」 1894 · rawpixel 디지털 보정 · CC BY 2.0 · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Two_Human_Beings._The_Lonely_Ones_(1894)_by_Edvard_Munch._Original_from_The_Art_Institute_of_Chicago._Digitally_enhanced_by_rawpixel._(50434735737).jpg"
+        }
+      }
+    },
+    {
+      "text": "오늘 이야기를 마치며, 사랑에 대한 나의 **철학** 한 줄은?",
+      "short": "나의 철학 한 줄",
+      "finale": true,
+      "hint": "(그대로여도 괜찮아요. 심오하지 않아도 좋아요.)",
+      "fields": [
+        {
+          "label": "① 나의 철학 한 줄"
+        },
+        {
+          "label": "② 처음에 적은 정의와 달라진 부분이 있나요?"
+        }
+      ],
+      "material": {
+        "img": "materials/q6.jpg",
+        "txt": "materials/q6.txt",
+        "credit": {
+          "text": "앙리 팡탱라투르 「그릇에 담긴 장미」 1883 · CC0 · 메트로폴리탄 미술관 / Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Henri_Fantin-Latour_-_Roses_in_a_Bowl_MET_DT10260.jpg"
+        }
+      }
+    }
+  ],
+  "photo": {
+    "label": "오늘의 질문",
+    "lines": [
+      "사랑은 우리를",
+      "행복하게도, 아프게도 해요.",
+      "그렇다면 사랑은",
+      "우리에게 무엇일까요?"
+    ]
+  },
+  "closing": {
+    "text": "이것으로 철학의 별\n《사랑의 이중성》 토론을\n마치겠습니다!\n함께 자리해주셔서 감사합니다!"
+  }
+}
