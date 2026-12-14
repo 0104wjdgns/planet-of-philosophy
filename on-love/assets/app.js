@@ -16,6 +16,8 @@
   // 공개된 발제문 내용만 다루는 숨김 스위치일 뿐, 보안 장치는 아니다.
   var ADMIN_KEY = "planet-of-philosophy-on-love-admin";
   var adminParam = new URLSearchParams(location.search).get("admin");
+  // 둘러보기 모드: 주소에 ?view=1 을 붙이면 답을 쓰지 않아도 넘어가고, 이 기기의 답을 읽지도 저장하지도 않는다.
+  var VIEW = new URLSearchParams(location.search).get("view") === "1";
   try {
     if (adminParam === "1") localStorage.setItem(ADMIN_KEY, "1");
     else if (adminParam === "0") localStorage.removeItem(ADMIN_KEY);
@@ -69,6 +71,7 @@
   var fieldName = function (q, qi, fi) { return EgoCards.fieldName(q, qi, fi); };
 
   function load() {
+    if (VIEW) return;
     try {
       var s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
       if (s) {
@@ -78,10 +81,12 @@
     } catch (e) {}
   }
   function save() {
+    if (VIEW) return;
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
   }
   function clearDraft() {
     state = { name: "", to: "", answers: {}, metrics: {}, opened: false };
+    if (VIEW) return;
     try { localStorage.removeItem(STORE_KEY); } catch (e) {}
   }
   function hasDraft() {
@@ -111,7 +116,9 @@
   });
   function mineList(upto) {
     var list = [];
-    for (var i = 0; i < Math.min(upto, R.object.strokes.length); i++) list.push(PPDraw.mine(R, i, answerText(i), state.metrics[mkey(i)]));
+    for (var i = 0; i < Math.min(upto, R.object.strokes.length); i++) {
+      list.push(VIEW && !answerText(i).trim() ? PPDraw.base(R, i) : PPDraw.mine(R, i, answerText(i), state.metrics[mkey(i)]));
+    }
     return list;
   }
   function baseList() { return R.object.strokes.map(function (d, i) { return PPDraw.base(R, i); }); }
@@ -351,7 +358,7 @@
     var pct = Math.round((idx / LAST) * 100);
     var text = (q.text || "").trim();
     var key = "q" + qi;
-    var instant = REDUCED || seen[key];
+    var instant = REDUCED || VIEW || seen[key];
     seen[key] = true;
     if (instant) app.classList.add("instant");
     setProgress(qProgress(qi));
@@ -417,7 +424,7 @@
     function chars() {
       return fields.reduce(function (sum, f, fi) { return sum + (state.answers[fieldName(q, qi, fi)] || "").replace(/\s/g, "").length; }, 0);
     }
-    var saveNote = n("span", { text: chars() ? "이 기기에 저장돼 있어요" : "쓰는 대로 이 기기에 자동 저장돼요" });
+    var saveNote = n("span", { text: VIEW ? "둘러보기 화면이에요. 답을 쓰지 않아도 넘어가요" : chars() ? "이 기기에 저장돼 있어요" : "쓰는 대로 이 기기에 자동 저장돼요" });
     var saveTimer;
     fields.forEach(function (f, fi) {
       var key = fieldName(q, qi, fi);
@@ -435,6 +442,7 @@
         if (state.opened) state.opened = false; // 답을 고치면 봉투는 다시 봉인
         save(); autoGrow(ta); nudge.style.display = "none";
         clearTimeout(saveTimer);
+        if (VIEW) return;
         saveTimer = setTimeout(function () {
           var d = new Date();
           saveNote.textContent = "자동 저장됨 · " + d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0");
@@ -451,6 +459,7 @@
     var next = n("button", { class: "btn-next", text: "다음 →", onclick: function () {
       if (busy) return;
       var filled = fields.some(function (f, fi) { return (state.answers[fieldName(q, qi, fi)] || "").trim().length > 0; });
+      if (!filled && VIEW) { go(idx + 1); return; }
       if (!filled) {
         nudge.style.display = "block";
         var first = block.querySelector("textarea");
@@ -502,7 +511,7 @@
     var m = QUESTIONS[qi].material;
     var pct = Math.round((idx / LAST) * 100);
     var key = "m" + qi;
-    var instant = REDUCED || seen[key];
+    var instant = REDUCED || VIEW || seen[key];
     seen[key] = true;
     if (instant) app.classList.add("instant");
     setProgress(qProgress(qi) + 0.04);
@@ -529,7 +538,7 @@
     if (m.credit) paper.appendChild(n("p", { class: "m-credit" }, [
       m.credit.url ? n("a", { href: m.credit.url, target: "_blank", rel: "noopener noreferrer", text: m.credit.text }) : n("span", { text: m.credit.text })
     ]));
-    if (R.materialNote) app.appendChild(delay(n("p", { class: "m-wait fade-in", text: R.materialNote }), instant ? 0 : 1.2));
+    if (R.materialNote && !VIEW) app.appendChild(delay(n("p", { class: "m-wait fade-in", text: R.materialNote }), instant ? 0 : 1.2));
 
     var back = n("button", { class: "btn-back", text: "← 내 답 보기", onclick: function () { backTo(idx - 1); } });
     var next = n("button", { class: "btn-next", text: "다음 →", onclick: function () { go(idx + 1); } });
