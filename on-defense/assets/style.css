@@ -205,7 +205,7 @@ button:hover { color: var(--strong); }
 /* 넓은 화면: 붙은 버튼 줄의 바탕을 화면 끝까지 */
 @media (min-width: 700px) {
   html { overflow-x: clip; }
-  .nav.dock.stuck { box-shadow: 0 0 0 100vmax var(--sand); clip-path: inset(-24px -100vmax 0); }
+  .nav.dock.stuck::after { content: ""; position: absolute; inset: 0 -100vmax; z-index: -1; background: var(--sand); }
   .nav.dock.stuck::before { left: -100vmax; right: -100vmax; }
 }
 @media (hover: none) and (pointer: coarse) {
