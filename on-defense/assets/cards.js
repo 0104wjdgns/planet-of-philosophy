@@ -729,7 +729,7 @@
       texts.push(plainText(q.text), q.short || "", q.quote ? q.quote.text + q.quote.by : "");
       (q.fields || [{}]).forEach(function (f, fi) { texts.push(f.label || "", answers[fieldName(q, qi, fi)] || ""); });
     });
-    if (extra.type) texts.push("내가 고른 방어기제 다루는 법 이 방식의 쓸모", JSON.stringify(extra.type), "출처: / " + JSON.stringify(R.typeSources));
+    if (extra.types) texts.push("내가 고른 방어기제 다루는 법 이 방식의 쓸모", JSON.stringify(extra.types), "출처: / " + JSON.stringify(R.typeSources));
     return Promise.all([loadFonts(texts), loadLogo()]).then(function () {
       var scratch = document.createElement("canvas").getContext("2d");
       var pages = [{ label: "00_표지", draw: coverPage(scratch, R, name, null, extra) }];
@@ -739,7 +739,7 @@
           var num = (qi + 1 < 10 ? "0" : "") + (qi + 1);
           pages.push({ label: num + "_Q" + (qi + 1) + (k ? "-" + (k + 1) : ""), draw: draw });
         });
-        if (qi === 1 && extra.type) pages.push({ label: "02_나의_방어기제", draw: typePage(scratch, R, extra.type, extra.paperStrong || palette.strong) });
+        if (qi === 1) (extra.types || []).forEach(function (t) { pages.push({ label: "02_나의_방어기제_" + t.name.replace(/\s/g, "_"), draw: typePage(scratch, R, t, extra.paperStrong || palette.strong) }); });
       });
       return pages.map(function (pg, i) {
         var c = document.createElement("canvas");

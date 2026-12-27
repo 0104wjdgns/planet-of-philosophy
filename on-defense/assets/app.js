@@ -55,7 +55,7 @@
   function delay(el, s) { el.style.animationDelay = s + "s"; return el; }
   function numText(i) { return (i < 9 ? "0" : "") + (i + 1); }
 
-  var state = { name: "", to: "", answers: {}, metrics: {}, opened: false, type: "" };
+  var state = { name: "", to: "", answers: {}, metrics: {}, opened: false, types: [] };
   var fieldName = function (q, qi, fi) { return EgoCards.fieldName(q, qi, fi); };
 
   function load() {
@@ -64,7 +64,7 @@
       var s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
       if (s) {
         state.answers = s.answers || {}; state.name = s.name || ""; state.to = s.to || "";
-        state.metrics = s.metrics || {}; state.opened = !!s.opened; state.type = s.type || "";
+        state.metrics = s.metrics || {}; state.opened = !!s.opened; state.types = s.types || (s.type ? [s.type] : []);
       }
     } catch (e) {}
   }
@@ -73,7 +73,7 @@
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
   }
   function clearDraft() {
-    state = { name: "", to: "", answers: {}, metrics: {}, opened: false, type: "" };
+    state = { name: "", to: "", answers: {}, metrics: {}, opened: false, types: [] };
     if (VIEW) return;
     try { localStorage.removeItem(STORE_KEY); } catch (e) {}
   }
@@ -593,8 +593,14 @@
   }
 
   // --- 유형 고르기 · 내 유형의 모습 · 다루는 법 (round.json types) ---
-  function myType() {
-    return R.types.filter(function (t) { return t.key === state.type; })[0] || R.types[R.types.length - 1];
+  var seeType = ""; // 살펴보기 화면에서 지금 펼친 유형
+  function myTypes() { return R.types.filter(function (t) { return state.types.indexOf(t.key) >= 0; }); }
+  // 여러 개를 고를 수 있다. ‘아직 잘 모르겠어요’는 다른 유형과 함께 고르지 않는다
+  function pickType(key) {
+    var had = state.types.indexOf(key) >= 0;
+    state.types = state.types.filter(function (k) { return k !== key && (had || (k === "none") === (key === "none")); });
+    if (!had) state.types.push(key);
+    seeType = ""; state.opened = false; save();
   }
   function typeHead(label, p) {
     var instant = REDUCED || VIEW || seen[label];
@@ -612,18 +618,18 @@
   }
   function renderTypes() {
     typeHead("방어기제 고르기", qProgress(1) + 0.06);
-    app.appendChild(n("p", { class: "question fade-up", text: "방금 떠올린 내 모습과 닮은 것을 하나 골라 주세요." }));
-    app.appendChild(n("p", { class: "hint fade-up", text: "(여러 개가 떠오르면 오늘 이야기해 보고 싶은 것으로요. 누구나 몇 가지씩은 쓰고 있어요.)" }));
-    var list = n("div", { class: "types", role: "radiogroup", "aria-label": "방어기제 열 가지" });
-    var nudge = n("p", { class: "nudge", text: "하나를 골라 주세요. 잘 모르겠으면 맨 아래 칸도 좋아요." });
+    app.appendChild(n("p", { class: "question fade-up", text: "방금 떠올린 내 모습과 닮은 것을 모두 골라 주세요." }));
+    app.appendChild(n("p", { class: "hint fade-up", text: "(하나여도, 여러 개여도 좋아요. 누구나 몇 가지씩은 쓰고 있어요.)" }));
+    var list = n("div", { class: "types", role: "group", "aria-label": "방어기제 열 가지" });
+    var nudge = n("p", { class: "nudge", text: "하나 이상 골라 주세요. 잘 모르겠으면 맨 아래 칸도 좋아요." });
     nudge.style.display = "none";
     R.types.forEach(function (t, i) {
-      var on = state.type === t.key;
-      list.appendChild(n("button", { class: "type" + (on ? " on" : ""), type: "button", role: "radio", "aria-checked": on ? "true" : "false", onclick: function (e) {
-        if (state.type !== t.key) { state.type = t.key; state.opened = false; save(); }
-        [].forEach.call(list.children, function (c) {
-          var me = c === e.currentTarget;
-          c.classList.toggle("on", me); c.setAttribute("aria-checked", me ? "true" : "false");
+      var on = state.types.indexOf(t.key) >= 0;
+      list.appendChild(n("button", { class: "type" + (on ? " on" : ""), type: "button", "aria-pressed": on ? "true" : "false", onclick: function () {
+        pickType(t.key);
+        [].forEach.call(list.children, function (c, k) {
+          var me = state.types.indexOf(R.types[k].key) >= 0;
+          c.classList.toggle("on", me); c.setAttribute("aria-pressed", me ? "true" : "false");
         });
         nudge.style.display = "none";
       } }, [
@@ -641,12 +647,9 @@
     R.types.forEach(function (t) { (t.desc.match(/\w+(?=\})/g) || []).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); }); });
     app.appendChild(sourceList(keys));
     typeNav(function () {
-      if (!state.type && !VIEW) { nudge.style.display = "block"; nudge.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" }); return; }
+      if (!state.types.length && !VIEW) { nudge.style.display = "block"; nudge.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" }); return; }
       go(idx + 1);
     });
-  }
-  function typePaper(instant, kids) {
-    app.appendChild(n("div", { class: "paper-stage" }, [n("article", { class: "paper type-paper" + (instant ? "" : " unfold") }, kids)]));
   }
   // 유형 글 속 {키}는 round.json typeSources의 출처다. 화면에서는 나온 순서대로 번호를 달고 맨 아래에 목록을 적는다
   function citer() {
@@ -672,31 +675,51 @@
       return n("li", {}, [n("a", { href: s.url, target: "_blank", rel: "noopener noreferrer", text: s.text })]);
     }))]);
   }
+  // 맨 위에 유형 이름을 모두 늘어놓고, 누른 유형의 글만 아래 종이에 바꿔 끼운다. 점은 내가 고른 유형
+  function typeBrowser(instant, body) {
+    var tabs = n("div", { class: "type-tabs", role: "group", "aria-label": "방어기제 유형" });
+    var paper = n("article", { class: "paper type-paper" + (instant ? "" : " unfold"), "aria-live": "polite" });
+    function show(key) {
+      seeType = key;
+      [].forEach.call(tabs.children, function (b, i) { b.setAttribute("aria-pressed", R.types[i].key === key ? "true" : "false"); });
+      var t = R.types.filter(function (x) { return x.key === key; })[0], c = citer();
+      paper.textContent = "";
+      body(t, c).concat(c.list()).forEach(function (el) { paper.appendChild(el); });
+    }
+    R.types.forEach(function (t) {
+      var mine = state.types.indexOf(t.key) >= 0;
+      tabs.appendChild(n("button", { class: "type-tab" + (mine ? " mine" : ""), type: "button", "aria-label": t.name + (mine ? " (내가 고른 유형)" : ""), text: t.name, onclick: function () { show(t.key); } }));
+    });
+    app.appendChild(n("p", { class: "hint type-hint", text: "(이름을 누르면 그 유형의 내용이 나와요. 점이 있는 것은 내가 고른 유형이에요.)" }));
+    app.appendChild(tabs);
+    app.appendChild(n("div", { class: "paper-stage" }, [paper]));
+    show(seeType || (myTypes()[0] || R.types[0]).key);
+  }
   function renderTraits() {
-    var t = myType(), c = citer(), instant = typeHead("내가 고른 방어기제", qProgress(1) + 0.08);
-    typePaper(instant, [
-      n("p", { class: "m-part", text: t.nick }),
-      n("h2", { class: "m-title", text: t.name }),
-      c.p(t.desc),
-      n("p", { class: "m-part m-part-inline", text: "흔히 보이는 모습" }), c.bullets(t.signs),
-      n("p", { class: "m-part m-part-inline", text: "잘 나타나는 순간" }), c.p(t.when),
-      n("p", { class: "m-back", text: "나와 닮은 점은 무엇이고, 다른 점은 무엇인가요?" }),
-      c.list()
-    ]);
+    typeBrowser(typeHead("방어기제 살펴보기", qProgress(1) + 0.08), function (t, c) {
+      return [
+        n("p", { class: "m-part", text: t.nick }),
+        n("h2", { class: "m-title", text: t.name }),
+        c.p(t.desc),
+        n("p", { class: "m-part m-part-inline", text: "흔히 보이는 모습" }), c.bullets(t.signs),
+        n("p", { class: "m-part m-part-inline", text: "잘 나타나는 순간" }), c.p(t.when),
+        n("p", { class: "m-back", text: "나와 닮은 점은 무엇이고, 다른 점은 무엇인가요?" })
+      ];
+    });
     app.appendChild(n("p", { class: "m-wait", text: "위 출처의 내용을 쉬운 우리말로 풀어 쓴 글이에요. 진단이 아니니 편하게 읽어 주세요." }));
     typeNav();
   }
   function renderWays() {
-    var t = myType(), c = citer(), instant = typeHead("이렇게 해 볼 수도 있어요", qProgress(4) + 0.02);
-    typePaper(instant, [
-      n("p", { class: "m-part", text: "내가 고른 방어기제" }),
-      n("h2", { class: "m-title", text: t.name }),
-      n("p", { class: "m-part m-part-inline", text: "다루는 법" }), c.bullets(t.ways),
-      n("p", { class: "m-part m-part-inline", text: "이 방식의 쓸모" }), c.p(t.gift),
-      n("p", { class: "m-back", text: "내가 적은 방법과 견주어 보고, 마음에 드는 것이 있으면 빌려 가세요." }),
-      c.list()
-    ]);
-    app.appendChild(n("p", { class: "m-wait", text: "위 출처의 방법을 이 유형에 맞게 풀어 썼어요. 치료를 대신하지는 않아요. 혼자 다루기 버거운 마음이라면 전문가와 이야기해 보세요." }));
+    typeBrowser(typeHead("이렇게 해 볼 수도 있어요", qProgress(4) + 0.02), function (t, c) {
+      return [
+        n("p", { class: "m-part", text: t.nick }),
+        n("h2", { class: "m-title", text: t.name }),
+        n("p", { class: "m-part m-part-inline", text: "다루는 법" }), c.bullets(t.ways),
+        n("p", { class: "m-part m-part-inline", text: "이 방식의 쓸모" }), c.p(t.gift),
+        n("p", { class: "m-back", text: "내가 적은 방법과 견주어 보고, 마음에 드는 것이 있으면 빌려 가세요." })
+      ];
+    });
+    app.appendChild(n("p", { class: "m-wait", text: "위 출처의 방법을 유형에 맞게 풀어 썼어요. 치료를 대신하지는 않아요. 혼자 다루기 버거운 마음이라면 전문가와 이야기해 보세요." }));
     typeNav();
   }
 
@@ -814,7 +837,7 @@
   // 봉투에 들어가는 카드 세 장 = 실제로 저장될 카드 양식(답은 비운 채): 첫 질문 · 표지 · 마지막 질문
   var tplJob = null, tplSig = "";
   function templateCards() {
-    var sig = JSON.stringify([state.answers, state.metrics, state.name, state.to, state.type]);
+    var sig = JSON.stringify([state.answers, state.metrics, state.name, state.to, state.types]);
     if (tplJob && tplSig === sig) return tplJob;
     tplSig = sig;
     tplJob = EgoCards.build(R, {}, state.name, PAL, { drawing: mineList(NQ), to: state.to }).then(function (cards) {
@@ -841,10 +864,10 @@
   }
   var deckJob = null, deckSig = "";
   function buildDeck() {
-    var sig = JSON.stringify([state.answers, state.metrics, state.name, state.to, state.type]);
+    var sig = JSON.stringify([state.answers, state.metrics, state.name, state.to, state.types]);
     if (deckJob && deckSig === sig) return deckJob;
     deckSig = sig;
-    deckJob = EgoCards.build(R, state.answers, state.name, PAL, { drawing: mineList(NQ), to: state.to, type: state.type ? myType() : null, paperStrong: paperStrong() }).then(function (cards) {
+    deckJob = EgoCards.build(R, state.answers, state.name, PAL, { drawing: mineList(NQ), to: state.to, types: myTypes(), paperStrong: paperStrong() }).then(function (cards) {
       return EgoExport.images(cards, deckBase() + "_철학카드");
     });
     deckJob.catch(function () { deckJob = null; });

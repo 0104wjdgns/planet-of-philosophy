@@ -375,6 +375,13 @@ button:hover { color: var(--strong); }
 .type-name { font-size: 1.14rem; font-weight: 600; }
 .type-nick { font-size: 0.88rem; color: #a13f14; }
 .type-desc { display: block; margin-top: 8px; font-size: 0.97rem; font-weight: 400; line-height: 1.75; color: var(--paper-ink-soft); }
+.type-hint { margin: 0 0 14px; }
+.type-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.type-tab { min-height: 44px; padding: 8px 15px; border-radius: 22px; background: var(--surface); color: var(--paper-ink); border: 1px solid var(--paper-line); font-size: 0.97rem; transition: none; }
+.type-tab:hover { color: var(--paper-ink); border-color: #ee7f4a; }
+.type-tab.mine::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #ee7f4a; vertical-align: 0.12em; }
+.type-tab[aria-pressed="true"] { background: var(--strong); color: #fff; border-color: var(--strong); }
+.type-tab:focus-visible { outline: 2px solid var(--strong); outline-offset: 3px; }
 .type-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .type-list li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 1.02rem; line-height: 1.75; }
 
