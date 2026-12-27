@@ -1,6 +1,6 @@
 /* ============================================================
    철학의 별 — 웹 발제문 흐름 (「방어기제에 관하여」 회차 폴더)
-   표지 → 목차 → 질문 1 → 참고 → 유형 고르기 → 내 유형의 모습 → (질문 → 참고)…
+   표지 → 목차 → (질문 1~2 → 저자의 생각) → 유형 고르기 → 내 유형의 모습 → (질문 → 저자의 생각)…
    질문 5 다음에는 내 유형을 다루는 법 → … → 이름 → 봉인된 편지 → 카드 덱
    - 회차 설정: 이 폴더의 round.json. 경로는 페이지 주소 기준(어느 주소에 올려도 동작).
    - 질문에 답을 써야 다음(참고 자료)으로 진행
@@ -11,7 +11,7 @@
   "use strict";
 
   var BASE = location.pathname.replace(/[^/]*$/, "");
-  var STORE_KEY = "planet-of-philosophy-on-defense";
+  var STORE_KEY = "planet-of-philosophy-on-defense-2"; // 질문을 차례 순서로 다시 짠 판 — 이전 답이 다른 질문에 섞이지 않게
 
   // 관리자 모드: 주소에 ?admin=1 을 붙여 한 번 열면 이 기기에서 켜지고, ?admin=0 이면 꺼진다.
   // 공개된 발제문 내용만 다루는 숨김 스위치일 뿐, 보안 장치는 아니다.
@@ -611,7 +611,7 @@
     ]));
   }
   function renderTypes() {
-    typeHead("방어기제 고르기", qProgress(0) + 0.06);
+    typeHead("방어기제 고르기", qProgress(1) + 0.06);
     app.appendChild(n("p", { class: "question fade-up", text: "“이거 나다” 싶은 것을 하나 골라 주세요." }));
     app.appendChild(n("p", { class: "hint fade-up", text: "(여러 개가 떠오르면 오늘 이야기해 보고 싶은 것으로요. 누구나 몇 가지씩은 쓰고 있어요.)" }));
     var list = n("div", { class: "types", role: "radiogroup", "aria-label": "방어기제 열 가지" });
@@ -647,7 +647,7 @@
   }
   function bullets(list) { return n("ul", { class: "type-list" }, list.map(function (x) { return n("li", { text: x }); })); }
   function renderTraits() {
-    var t = myType(), instant = typeHead("내가 고른 방어기제", qProgress(0) + 0.08);
+    var t = myType(), instant = typeHead("내가 고른 방어기제", qProgress(1) + 0.08);
     typePaper(instant, [
       n("p", { class: "m-part", text: t.nick }),
       n("h2", { class: "m-title", text: t.name }),
@@ -837,7 +837,7 @@
     aphJob = loadMats().then(function (list) {
       return EgoCards.buildAphorisms(R, list, PAL, { paperStrong: ps });
     }).then(function (cards) {
-      return EgoExport.images(cards, "planet_of_philosophy_" + EgoExport.safeName(R.title) + "_아포리즘");
+      return EgoExport.images(cards, "planet_of_philosophy_" + EgoExport.safeName(R.title) + "_저자의_생각");
     });
     aphJob.catch(function () { aphJob = null; });
     return aphJob;
@@ -959,7 +959,7 @@
     deckSection("나만의 철학카드", "내 답이 담긴 카드", buildDeck, true,
       "이 그림은 당신이 쓴 답의 길이와 머문 시간, 고쳐 쓴 흔적으로 그려졌어요.", "나만의 철학카드");
     app.appendChild(n("hr", { class: "point-rule deck-gap" }));
-    deckSection("아포리즘 카드", "질문마다 곁에 둔 그림과 한 문장", buildAphorismDeck, false, "", "아포리즘 카드");
+    deckSection("저자의 생각 카드", "질문마다 곁에 둔 그림과 책의 핵심", buildAphorismDeck, false, "", "저자의 생각 카드");
 
     var closingText = (R.closing && R.closing.text) ||
       "이것으로 철학의 별 《" + R.title + "》 토론을 마치겠습니다!\n함께 자리해주셔서 감사합니다!";
@@ -1119,7 +1119,7 @@
         STEPS.push({ t: "q", i: i });
         if (i === 4) STEPS.push({ t: "ways" });   // 내 방법을 먼저 적은 뒤에 견주어 본다
         if (q.material) STEPS.push({ t: "m", i: i });
-        if (i === 0) STEPS.push({ t: "types" }, { t: "traits" });
+        if (i === 1) STEPS.push({ t: "types" }, { t: "traits" });
       });
       if (R.photo) STEPS.push({ t: "photo" }); // 마지막 참고 다음, 휴대폰을 모아 찍는 인증샷 화면
       STEPS.push({ t: "name" }, { t: "done" });

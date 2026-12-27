@@ -665,7 +665,7 @@
       }
       ctx.textAlign = "left";
       ctx.textBaseline = "alphabetic";
-      footer(ctx, p, m.type ? R.title : R.title + " · 아포리즘", page, total);
+      footer(ctx, p, m.type ? R.title : R.title + " · 저자의 생각", page, total);
     };
   }
 
@@ -673,13 +673,13 @@
   function typePage(ctx, R, t, paperStrong) {
     var li = function (x) { return { t: "p", text: "· " + x }; };
     var blocks = [{ t: "p", text: t.desc }, { t: "part", text: "다루는 법" }].concat(t.ways.map(li), [{ t: "part", text: "이 방식의 쓸모" }, { t: "p", text: t.gift }]);
-    return aphorismPage(ctx, R, { material: { label: "내가 고른 방어기제", type: true } }, 0, { parsed: { title: t.name, blocks: blocks } }, paperStrong);
+    return aphorismPage(ctx, R, { material: { label: "내가 고른 방어기제", type: true } }, 1, { parsed: { title: t.name, blocks: blocks } }, paperStrong);
   }
 
   // mats: 질문 순서대로 { parsed, img } (자료가 없으면 null) → [{ canvas, label }]
   function buildAphorisms(R, mats, palette, extra) {
     extra = extra || {};
-    var texts = [R.title, "질문 곁에 두는 참고 함께 읽은 책 아포리즘"];
+    var texts = [R.title, "질문 곁에 두는 참고 함께 읽은 책 저자의 생각"];
     R.questions.forEach(function (q, qi) {
       var mat = mats[qi];
       if (mat && mat.parsed) texts.push(mat.parsed.title || "", mat.parsed.blocks.map(function (b) { return b.text + " " + (b.by || ""); }).join(" "));
@@ -691,7 +691,7 @@
       R.questions.forEach(function (q, qi) {
         var mat = mats[qi];
         if (!mat || !mat.parsed || !mat.parsed.blocks.length) return;
-        pages.push({ label: (qi + 1 < 10 ? "0" : "") + (qi + 1) + "_아포리즘", draw: aphorismPage(scratch, R, q, qi, mat, extra.paperStrong || palette.strong) });
+        pages.push({ label: (qi + 1 < 10 ? "0" : "") + (qi + 1) + "_저자의_생각", draw: aphorismPage(scratch, R, q, qi, mat, extra.paperStrong || palette.strong) });
       });
       return pages.map(function (pg, i) {
         var c = document.createElement("canvas");
@@ -736,7 +736,7 @@
           var num = (qi + 1 < 10 ? "0" : "") + (qi + 1);
           pages.push({ label: num + "_Q" + (qi + 1) + (k ? "-" + (k + 1) : ""), draw: draw });
         });
-        if (qi === 0 && extra.type) pages.push({ label: "01_나의_방어기제", draw: typePage(scratch, R, extra.type, extra.paperStrong || palette.strong) });
+        if (qi === 1 && extra.type) pages.push({ label: "02_나의_방어기제", draw: typePage(scratch, R, extra.type, extra.paperStrong || palette.strong) });
       });
       return pages.map(function (pg, i) {
         var c = document.createElement("canvas");
