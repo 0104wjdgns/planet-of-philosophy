@@ -37,33 +37,20 @@
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var TOUCH = window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
-  // --- 진행도 → 바탕색: 깊은 바다 → 소라게 주황 → 크림 종이 (지침 §3-4) ---
-  // 흰 글자도 검은 글자도 대비가 모자란 중간 밝기는 화면이 걸리지 않는 0.66~0.72 사이로 몰았다.
-  var SKY = [[0, "#06222a"], [0.20, "#0a2f39"], [0.42, "#0e3d49"], [0.66, "#114b58"], [0.72, "#ee7f4a"], [0.86, "#f4d3bd"], [1, "#f6f0e6"]];
-  function hexRgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
-  function skyAt(p) {
-    for (var i = 1; i < SKY.length; i++) {
-      if (p <= SKY[i][0]) {
-        var a = SKY[i - 1], b = SKY[i], t = (p - a[0]) / (b[0] - a[0]), ca = hexRgb(a[1]), cb = hexRgb(b[1]);
-        return ca.map(function (v, k) { return Math.round(v + (cb[k] - v) * t); });
-      }
-    }
-    return hexRgb(SKY[SKY.length - 1][1]);
-  }
+  // --- 진행도 → 바탕: 위는 하늘, 아래는 주황인 한 장의 그라데이션. 나아갈수록 가운데 빛(--horizon)이 올라와 주황이 차오른다 ---
   function setProgress(p) {
     p = Math.max(0, Math.min(1, p));
     root.style.setProperty("--p", String(p));
-    paintSky(skyAt(p));
+    root.style.setProperty("--horizon", Math.round(74 - 34 * p) + "%");
   }
-  // 바탕 한 색을 칠하고, 그 밝기로 글자색 모드(dark · mid)와 브라우저 상단 색을 맞춘다
-  function paintSky(c) {
-    var lum = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
-    root.style.setProperty("--sky", "rgb(" + c.join(",") + ")");
-    document.body.classList.toggle("dark", lum < 0.55);
-    document.body.classList.toggle("mid", lum >= 0.55 && lum < 0.84);
-    var mt = document.querySelector('meta[name="theme-color"]');
-    if (mt) mt.setAttribute("content", "rgb(" + c.join(",") + ")");
+  // 하단 버튼 줄이 화면 아래에 붙어 글 위로 겹칠 때만 바탕(.stuck)을 깐다
+  function markDock() {
+    var d = document.querySelector(".nav.dock");
+    if (d) d.classList.toggle("stuck", d.getBoundingClientRect().bottom >= window.innerHeight - 1);
   }
+  window.addEventListener("scroll", markDock, { passive: true });
+  window.addEventListener("resize", markDock);
+  if (window.ResizeObserver) new ResizeObserver(markDock).observe(document.body);
   function qProgress(qi) { return 0.1 + 0.9 * (NQ > 1 ? qi / (NQ - 1) : 0) * 0.92; }
   function delay(el, s) { el.style.animationDelay = s + "s"; return el; }
   function numText(i) { return (i < 9 ? "0" : "") + (i + 1); }
@@ -698,9 +685,8 @@
   }
   function renderPhoto() {
     var P = R.photo || {}, C = R.colors || {};
-    var main = C.main || "#a9dfe6", point = C.point || "#ee7f4a";
-    root.style.setProperty("--p", "0.975");
-    paintSky(hexRgb(main));
+    var point = C.point || "#ee7f4a";
+    setProgress(0.975);
     app.className = "app full";
     var instant = REDUCED || seen.photo;
     seen.photo = true;
@@ -726,7 +712,7 @@
       n("div", { class: "photo-nav" }, navKids)
     ]), instant ? 0 : tail)]);
 
-    var photo = n("section", { class: "photo" + (PAL.dark ? "" : " light"), style: "--photo-bg:" + main + ";--photo-point:" + point + ";--photo-strong:" + PAL.strong, "aria-label": "인증샷 화면" }, [
+    var photo = n("section", { class: "photo", style: "--photo-point:" + point + ";--photo-strong:" + PAL.strong, "aria-label": "인증샷 화면" }, [
       n("span", { class: "photo-mark", "aria-hidden": "true" }),
       n("div", { class: "photo-inner" }, [
         delay(mast("eyebrow photo-mast rise"), 0.1),
@@ -795,9 +781,7 @@
   }
   // 마무리(인증샷 다음 이름 · 봉인 · 카드 덱)는 그날의 메인 컬러 한 색 위에서 (지침 §15)
   function paintMain() {
-    root.style.setProperty("--p", "1");
-    root.style.setProperty("--tone-point", (R.colors && R.colors.point) || "#ee7f4a");
-    paintSky(hexRgb((R.colors && R.colors.main) || "#a9dfe6"));
+    setProgress(1);
   }
   // 봉투에 들어가는 카드 세 장 = 실제로 저장될 카드 양식(답은 비운 채): 첫 질문 · 표지 · 마지막 질문
   var tplJob = null, tplSig = "";

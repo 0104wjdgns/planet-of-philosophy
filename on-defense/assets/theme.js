@@ -43,8 +43,9 @@
     var strong = colors.strong ? hex(colors.strong) : (contrast(point, main) >= 3 ? point : ink);
     return {
       dark: dark,
+      sky: colors.sky || [toHex(main), toHex(deep)], // 카드 바탕 그라데이션 (위 → 아래)
       bg: toHex(main), bgDeep: toHex(deep),
-      ink: toHex(ink), inkSoft: rgba(ink, dark ? 0.62 : 0.68), inkFaint: rgba(ink, dark ? 0.34 : 0.5), line: rgba(ink, 0.13),
+      ink: toHex(ink), inkSoft: rgba(ink, dark ? 0.62 : 0.8), inkFaint: rgba(ink, dark ? 0.34 : 0.74), line: rgba(ink, 0.13),
       point: toHex(point), pointSoft: rgba(point, 0.55),
       strong: toHex(strong), strongSoft: rgba(strong, 0.55)
     };

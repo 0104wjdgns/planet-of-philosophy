@@ -85,9 +85,8 @@
 
   // --- 공통 바탕 ---
   function background(ctx, p) {
-    var g = ctx.createRadialGradient(W / 2, 0, 0, W / 2, 0, H * 1.25);
-    g.addColorStop(0, p.bg);
-    g.addColorStop(1, p.bgDeep);
+    var g = ctx.createLinearGradient(0, 0, 0, H);   // 화면과 같은 하늘 → 주황
+    p.sky.forEach(function (c, i) { g.addColorStop(i / (p.sky.length - 1), c); });
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
     paintGrain(ctx, 0.07);

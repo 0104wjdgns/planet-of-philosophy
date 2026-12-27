@@ -1,22 +1,28 @@
 /* ============================================================
    철학의 별 — 웹 발제문 디자인 (「방어기제에 관하여」 회차 폴더)
-   종이 위의 생각 · 표지만 극장 · 색은 두 개(얕은 바다 #a9dfe6 · 소라게 주황 #ee7f4a)
-   바탕은 진행도(--sky, app.js setProgress)에 따라 깊은 바다 → 주황 → 크림으로 밝아진다.
+   종이 위의 생각 · 색은 두 개(하늘 #9ed9ec · 소라게 주황 #ee7f4a)
+   바탕은 모든 화면이 위 하늘 → 아래 주황 그라데이션(--shore). 진행도(app.js setProgress)에 따라 주황이 차오른다.
    --point  : 장식(구분선 · 인용 세로선 · 진행 선)
    --strong : 꼭 보여야 하는 요소(번호 · 라벨 · 버튼 · 포커스)
    글꼴은 둘뿐: 한글 Noto Serif KR, 숫자 · 라틴 글자 Cormorant Garamond 이탤릭(.lat)
    ============================================================ */
 
+@property --horizon { syntax: "<percentage>"; inherits: true; initial-value: 74%; }
+
 :root {
-  /* 기본 = 크림 바탕 위 (진행 끝 · 완료). 어두운 구간은 body.dark, 금빛 한가운데는 body.mid */
+  /* 바탕이 늘 밝아서 글자는 한 벌(짙은 잉크)로 충분하다 */
+  --shore: linear-gradient(to bottom, #9ed9ec 0%, #fbe6d2 var(--horizon), #f7a877 100%);
+  --sand: #f7a877;
+  --big-accent: #b03c0e; /* 큰 제목 글자용 주황: 하늘 위 대비 3 이상 */
+  transition: --horizon 1.4s cubic-bezier(.2, .7, .2, 1);
   --ink:         #2b2620;
-  --ink-soft:    rgba(43, 38, 32, 0.78);
-  --ink-faint:   rgba(43, 38, 32, 0.68);
-  --line:        rgba(43, 38, 32, 0.16);
+  --ink-soft:    rgba(43, 38, 32, 0.86);
+  --ink-faint:   rgba(43, 38, 32, 0.80);
+  --line:        rgba(43, 38, 32, 0.20);
   --point:       #ee7f4a;
   --point-soft:  rgba(238, 127, 74, 0.55);
-  --strong:      #a13f14;
-  --strong-soft: rgba(161, 63, 20, 0.55);
+  --strong:      #7a2a0b;
+  --strong-soft: rgba(122, 42, 11, 0.55);
   --on-strong:   #f6f0e6;
   --maxw: 640px;
 
@@ -28,11 +34,6 @@
   --paper-ink-faint: rgba(43, 38, 32, 0.68); /* 크림 종이 위 흐린 글자 — 0.62는 대비 4.3이라 올림 */
   --paper-line: #e6dccb;
 
-  /* 표지 — 깊은 바다의 밤, 아래쪽에서 주황빛이 은은히 번진다 */
-  --cover-bg: radial-gradient(120% 70% at 50% 108%, #6b4230 0%, #0a2f39 58%, #06222a 100%);
-  --on-dark: #f6f0e6;
-  --on-dark-soft: rgba(246, 240, 230, 0.72);
-  --cover-gold: #f9b993;
 
   --latin: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
   --ease-out: cubic-bezier(.2, .7, .2, 1);
@@ -44,8 +45,7 @@
 html, body { margin: 0; padding: 0; }
 html { scroll-padding-bottom: 96px; }
 body {
-  background: var(--sky, #06222a);
-  transition: background-color 1.4s var(--ease-out), color 0.6s ease;
+  background: #9ed9ec;
   color: var(--ink);
   font-family: "Noto Serif KR", ui-serif, Georgia, "Times New Roman", serif;
   font-weight: 400;
@@ -54,6 +54,8 @@ body {
   word-break: keep-all; overflow-wrap: break-word;
   min-height: 100vh;
 }
+/* 스크롤해도 하늘과 주황은 제자리 */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--shore); }
 .lat { font-family: var(--latin); font-style: italic; font-weight: 500; letter-spacing: 0.01em; }
 
 .app {
@@ -194,16 +196,15 @@ button:hover { color: var(--strong); }
   position: sticky; bottom: 0; z-index: 5;
   margin: 40px calc(-1 * clamp(22px, 6vw, 40px)) 0;
   padding: 12px clamp(22px, 6vw, 40px) calc(12px + env(safe-area-inset-bottom));
-  background-color: var(--sky, #06222a);
-  transition: background-color 1.4s var(--ease-out);
 }
-.nav.dock::before {
+.nav.dock.stuck { background-color: var(--sand); }
+.nav.dock.stuck::before {
   content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 24px; pointer-events: none;
-  background: linear-gradient(to bottom, transparent, var(--sky, #06222a));
+  background: linear-gradient(to bottom, transparent, var(--sand));
 }
 @media (hover: none) and (pointer: coarse) {
   body.typing .nav.dock { position: static; }
-  body.typing .nav.dock::before { display: none; }
+  body.typing .nav.dock.stuck::before { display: none; }
 }
 
 /* ---- 안내 띠 (카카오톡 인앱 브라우저) ---- */
@@ -224,17 +225,17 @@ button:hover { color: var(--strong); }
 .obj .st-ph { stroke-dasharray: 0.018 0.03; opacity: 0.3; }
 .obj .st-ink { stroke-dasharray: 1; stroke-dashoffset: 1; animation: stDraw 0.9s var(--ease-out) forwards; }
 
-.cover-obj-wrap { margin: 44px 0 0; color: var(--on-dark); --obj-accent: var(--cover-gold); }
+.cover-obj-wrap { margin: 44px 0 0; color: var(--ink); --obj-accent: var(--big-accent); }
 .cover-obj { height: clamp(140px, 26vh, 200px); width: auto; }
 .q-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .mini-wrap { flex: none; color: var(--ink); --obj-accent: var(--strong); margin-top: 4px; }
 .mini-obj { width: 72px; height: 72px; }
 
 /* ============================================================
-   1. 표지 (풀스크린, 어두움)
+   1. 표지 (풀스크린)
    ============================================================ */
 .cover {
-  position: relative; min-height: 100vh; min-height: 100dvh; background: var(--cover-bg); color: var(--on-dark);
+  position: relative; min-height: 100vh; min-height: 100dvh; background: var(--shore); color: var(--ink);
   display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; cursor: pointer;
   padding: calc(32px + env(safe-area-inset-top)) clamp(24px, 7vw, 64px) calc(32px + env(safe-area-inset-bottom));
 }
@@ -243,17 +244,17 @@ button:hover { color: var(--strong); }
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 .cover-inner { position: relative; z-index: 1; max-width: 44rem; width: 100%; margin: 0 auto; flex: 1; display: flex; flex-direction: column; }
-.cover-mast { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid rgba(246, 240, 230, 0.22); padding-bottom: 12px; }
-.cover-mast .eyebrow { color: var(--on-dark-soft); white-space: nowrap; }
-.cover-word { font-weight: 300; font-size: 0.95rem; color: var(--on-dark-soft); white-space: nowrap; }
+.cover-mast { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.cover-mast .eyebrow { color: var(--ink-soft); white-space: nowrap; }
+.cover-word { font-weight: 300; font-size: 0.95rem; color: var(--ink-soft); white-space: nowrap; }
 .cover-title { font-weight: 300; font-size: clamp(2.6rem, 11vw, 4.6rem); line-height: 1.12; letter-spacing: -0.02em; margin: 26px 0 0; }
-.cover-title em { font-style: normal; color: var(--cover-gold); }
-.cover .cover-rule { width: 56px; height: 2px; border: 0; background: var(--cover-gold); margin: 30px 0 22px; }
-.cover-core-label { color: var(--cover-gold); }
+.cover-title em { font-style: normal; color: var(--big-accent); }
+.cover .cover-rule { width: 56px; height: 2px; border: 0; background: var(--point); margin: 30px 0 22px; }
+.cover-core-label { color: var(--strong); }
 .cover-core { margin: 12px 0 0; font-size: clamp(1.12rem, 4.4vw, 1.5rem); line-height: 1.75; font-weight: 400; }
 .cover-core .line { display: block; }
-.cover-src { margin: 28px 0 0; font-size: 0.86rem; font-weight: 300; color: var(--on-dark-soft); }
-.cover-foot { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 40px; color: var(--on-dark-soft); font-size: 0.875rem; }
+.cover-src { margin: 28px 0 0; font-size: 0.86rem; font-weight: 300; color: var(--ink-soft); }
+.cover-foot { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 40px; color: var(--ink-soft); font-size: 0.875rem; }
 .cover-chev { width: 18px; height: 18px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); animation: bob 2.2s ease-in-out infinite; }
 @keyframes bob { 0%, 100% { transform: translateY(0) rotate(45deg); opacity: 0.5; } 50% { transform: translateY(6px) rotate(45deg); opacity: 1; } }
 .cover.exit { animation: coverExit 0.7s var(--ease-paper) forwards; }
@@ -263,7 +264,6 @@ button:hover { color: var(--strong); }
 /* ============================================================
    2. 질문: 큰 번호(Cormorant)가 가운데서 제자리로 (모션 ②)
    ============================================================ */
-body.mid .kw::after { background: rgba(79, 26, 6, 0.16); }
 .sec { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px 0.5em; margin: 0; color: var(--strong); font-weight: 400; min-width: 0; }
 .sec-num { display: inline-block; font-size: clamp(4rem, 18vw, 5.25rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.01em; }
 .sec-label { font-size: 1.08rem; font-weight: 500; line-height: 1.45; color: var(--ink); }
@@ -365,36 +365,15 @@ body.mid .kw::after { background: rgba(79, 26, 6, 0.16); }
 .type-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .type-list li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 1.02rem; line-height: 1.75; }
 
-/* ============================================================
-   4. 진행 바탕의 글자색 모드
-   ============================================================ */
-/* 어두운 구간(진행 초반): 글자는 밝게, 금은 한 톤 밝게 */
-body.dark {
-  --ink: #f4eee4; --ink-soft: rgba(244, 238, 228, 0.82); --ink-faint: rgba(244, 238, 228, 0.66); --line: rgba(244, 238, 228, 0.2);
-  --strong: #f9b993; --strong-soft: rgba(249, 185, 147, 0.55); --point: #ee7f4a; --point-soft: rgba(238, 127, 74, 0.55);
-  --on-strong: #0a2f39;
-}
-body.dark .paper { box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.6); }
-body.dark textarea, body.dark input[type="text"] { border-color: transparent; }
-body.dark textarea:focus, body.dark input[type="text"]:focus { border-color: var(--strong); }
-body.dark ::selection { background: rgba(238, 127, 74, 0.35); }
-/* 주황 한가운데 구간: 바탕이 주황이라 강조 · 흐린 글자를 짙게 (흐린 글자 0.80 = 대비 4.5 이상) */
-body.mid {
-  --ink-soft: rgba(43, 38, 32, 0.86); --ink-faint: rgba(43, 38, 32, 0.80); --line: rgba(43, 38, 32, 0.24);
-  --strong: #4f1a06; --strong-soft: rgba(79, 26, 6, 0.55); --point: #74300f; --point-soft: rgba(116, 48, 15, 0.55);
-}
 ::selection { background: rgba(238, 127, 74, 0.3); }
 
 /* ============================================================
    4-1. 인증샷 — 휴대폰을 테이블에 모아 위에서 찍는 한 장 (지침 §17)
-   바탕은 그날의 메인 컬러(--photo-bg), 강조는 포인트 컬러(--photo-point). 둘 다 round.json colors에서.
+   바탕은 다른 화면과 같은 그라데이션, 강조는 포인트 컬러(--photo-point, round.json colors).
    ============================================================ */
 .photo {
   position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden;
-  display: flex; flex-direction: column; text-align: center; color: var(--on-dark);
-  background:
-    radial-gradient(120% 60% at 50% 112%, color-mix(in srgb, var(--photo-point) 26%, transparent) 0%, transparent 62%),
-    var(--photo-bg);
+  display: flex; flex-direction: column; text-align: center; color: var(--ink);
   padding: calc(30px + env(safe-area-inset-top)) clamp(24px, 7vw, 64px) calc(34px + env(safe-area-inset-bottom));
   -webkit-tap-highlight-color: transparent;
 }
@@ -414,32 +393,28 @@ body.mid {
 @keyframes markIn { from { opacity: 0; transform: translate(-50%, -50%) scale(0.94) rotate(-6deg); } }
 .instant .photo-mark { animation: none; }
 .photo-inner { position: relative; z-index: 1; flex: 1; width: 100%; max-width: 40rem; margin: 0 auto; display: flex; flex-direction: column; }
-.photo-mast { color: var(--on-dark-soft); letter-spacing: 0.22em; }
+.photo-mast { color: var(--ink-soft); letter-spacing: 0.22em; }
 .photo-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 36px 0; }
 .photo-title { font-weight: 300; font-size: clamp(3rem, 14vw, 5.4rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
-.photo-title em { font-style: normal; color: var(--photo-point); }
+.photo-title em { font-style: normal; color: var(--big-accent); }
 .photo-rule { width: 56px; height: 2px; border: 0; background: var(--photo-point); margin: 30px auto 26px; transform-origin: center; }
-.photo-label { margin: 0 0 14px; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.24em; color: var(--photo-point); }
+.photo-label { margin: 0 0 14px; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.24em; color: var(--photo-strong); }
 .photo-q { margin: 0; font-size: clamp(1.15rem, 5vw, 1.6rem); line-height: 1.8; font-weight: 400; text-wrap: balance; }
 .photo-q .line { display: block; }
-.photo-word { margin: 0; font-size: 1.25rem; font-weight: 300; color: var(--on-dark-soft); }
-/* 메인 컬러가 밝은 회차: 크림 글자 대신 짙은 잉크, 강조 글자는 짙은 서브 */
-.photo.light { --on-dark: #2b2620; --on-dark-soft: rgba(43, 38, 32, 0.8); }
-.photo.light .photo-title em, .photo.light .photo-label { color: var(--photo-strong); }
-.photo.light .photo-mark { opacity: 0.2; }
+.photo-word { margin: 0; font-size: 1.25rem; font-weight: 300; color: var(--ink-soft); }
 /* 버튼: 아래에 겹쳐 떠 있다가 잠시 뒤 사라진다. 화면을 누르면(.calm 해제) 다시 */
 .photo-ctl {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 3;
   padding: 26px clamp(22px, 6vw, 40px) calc(12px + env(safe-area-inset-bottom));
-  background: linear-gradient(to top, var(--photo-bg) 55%, transparent);
+  background: linear-gradient(to top, var(--sand) 55%, transparent);
   transition: opacity 0.6s ease;
 }
 .photo.calm .photo-ctl { opacity: 0; pointer-events: none; }
 .photo.calm .photo-ctl:focus-within { opacity: 1; pointer-events: auto; }
 .photo-ctl-in { max-width: 40rem; margin: 0 auto; }
-.photo-tip { margin: 0 0 4px; font-size: 0.78rem; font-weight: 300; color: var(--on-dark-soft); }
+.photo-tip { margin: 0 0 4px; font-size: 0.78rem; font-weight: 300; color: var(--ink-soft); }
 .photo-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.photo-fs { color: var(--on-dark-soft); }
+.photo-fs { color: var(--ink-soft); }
 @media (orientation: landscape) and (max-height: 520px) {
   .photo-body { padding: 14px 0; }
   .photo-title { font-size: clamp(2.2rem, 9vh, 3.4rem); }
@@ -451,14 +426,8 @@ body.mid {
    5. 이름 · 봉인된 편지 · 카드 덱
    ============================================================ */
 .to-label { margin-top: 34px; }
-/* 마무리(이름 · 봉인 · 카드 덱): 그날의 메인 컬러 한 색 (app.js paintMain) — 인증샷 화면과 같은 결.
-   아래에서 서브색이 아주 옅게 번지고, 종이 결 노이즈를 얹는다. 글자색은 body.dark가 정한다. */
-body.is-done {
-  background:
-    radial-gradient(120% 60% at 50% 112%, color-mix(in srgb, var(--tone-point, #ee7f4a) 22%, transparent) 0%, transparent 62%) fixed,
-    var(--sky);
-}
-body.is-done::before {
+/* 마무리(이름 · 봉인 · 카드 덱): 같은 그라데이션 위에 종이 결 노이즈를 얹는다 */
+body.is-done::after {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.06; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
@@ -490,7 +459,7 @@ body.is-done::before {
 .env-card {
   position: absolute; left: 27%; width: 46%; aspect-ratio: 4 / 5; bottom: 7%;
   border-radius: 4px; overflow: hidden; z-index: var(--z0, 2); transform: rotate(var(--r0, 0deg));
-  background: var(--env-card, #a9dfe6); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  background: var(--env-card, #9ed9ec); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 .env-card canvas { display: block; width: 100%; height: 100%; }
 .env .c1 { --r0: -3.5deg; --z0: 2; }
