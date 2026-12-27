@@ -202,6 +202,12 @@ button:hover { color: var(--strong); }
   content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 24px; pointer-events: none;
   background: linear-gradient(to bottom, transparent, var(--sand));
 }
+/* 넓은 화면: 붙은 버튼 줄의 바탕을 화면 끝까지 */
+@media (min-width: 700px) {
+  html { overflow-x: clip; }
+  .nav.dock.stuck { box-shadow: 0 0 0 100vmax var(--sand); clip-path: inset(-24px -100vmax 0); }
+  .nav.dock.stuck::before { left: -100vmax; right: -100vmax; }
+}
 @media (hover: none) and (pointer: coarse) {
   body.typing .nav.dock { position: static; }
   body.typing .nav.dock.stuck::before { display: none; }

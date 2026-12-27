@@ -8,6 +8,7 @@
 - 유형 화면은 이 회차에만 있다: `app.js`의 `renderTypes` · `renderTraits` · `renderWays`, `round.json`의 `types`. 카드 덱에는 고른 유형 카드가 한 장 더 들어간다
 - 오브젝트: 바다소라 껍데기에서 눈을 내민 소라게 — 여섯 획(뾰족한 껍데기 · 나선 · 입구 · 다리 · 집게발 · 눈). 마지막 획만 주황
 - 색: 모든 화면이 위 하늘 `#9ed9ec` → 크림 `#fbe6d2` → 아래 주황 `#f7a877` 그라데이션 하나 (`style.css`의 `--shore`, 카드는 `round.json` `colors.sky`). 질문을 넘길수록 주황이 차오른다. 바탕이 늘 밝아 글자색은 짙은 잉크 한 벌
+- 참고 그림: 여섯 장 모두 바다 그림으로 통일, 메트로폴리탄 미술관 CC0 (`materials/CREDITS.md`)
 - 답 · 고른 유형 · 필체 측정값은 이 기기의 localStorage에만 남는다 (`planet-of-philosophy-on-defense`)
 - 운영자 화면: 주소 끝에 `?admin=1`, 답 없이 둘러보기: `?view=1`
 - OG: `og.png` 1200×630, 같은 그라데이션 + 소라게

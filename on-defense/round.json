@@ -262,7 +262,11 @@
       ],
       "material": {
         "img": "materials/q1.jpg",
-        "txt": "materials/q1.txt"
+        "txt": "materials/q1.txt",
+        "credit": {
+          "text": "귀스타브 쿠르베 「고요한 바다」 · CC0 · 메트로폴리탄 미술관",
+          "url": "https://www.metmuseum.org/art/collection/search/436005"
+        }
       }
     },
     {
@@ -279,7 +283,11 @@
       ],
       "material": {
         "img": "materials/q2.jpg",
-        "txt": "materials/q2.txt"
+        "txt": "materials/q2.txt",
+        "credit": {
+          "text": "윌리엄 메릿 체이스 「바닷가에서」 · CC0 · 메트로폴리탄 미술관",
+          "url": "https://www.metmuseum.org/art/collection/search/10464"
+        }
       }
     },
     {
@@ -296,7 +304,11 @@
       ],
       "material": {
         "img": "materials/q3.jpg",
-        "txt": "materials/q3.txt"
+        "txt": "materials/q3.txt",
+        "credit": {
+          "text": "윈즐로 호머 「조개 한 바구니」 · CC0 · 메트로폴리탄 미술관",
+          "url": "https://www.metmuseum.org/art/collection/search/12388"
+        }
       }
     },
     {
@@ -313,7 +325,11 @@
       ],
       "material": {
         "img": "materials/q4.jpg",
-        "txt": "materials/q4.txt"
+        "txt": "materials/q4.txt",
+        "credit": {
+          "text": "외젠 부댕 「해 질 녘 바닷가」 · CC0 · 메트로폴리탄 미술관",
+          "url": "https://www.metmuseum.org/art/collection/search/438551"
+        }
       }
     },
     {
@@ -330,7 +346,11 @@
       ],
       "material": {
         "img": "materials/q5.jpg",
-        "txt": "materials/q5.txt"
+        "txt": "materials/q5.txt",
+        "credit": {
+          "text": "윈즐로 호머 「버뮤다의 자연 다리」 · CC0 · 메트로폴리탄 미술관",
+          "url": "https://www.metmuseum.org/art/collection/search/11129"
+        }
       }
     },
     {
@@ -347,7 +367,11 @@
       ],
       "material": {
         "img": "materials/q6.jpg",
-        "txt": "materials/q6.txt"
+        "txt": "materials/q6.txt",
+        "credit": {
+          "text": "존 프레더릭 켄셋 「바다의 노을」 · CC0 · 메트로폴리탄 미술관",
+          "url": "https://www.metmuseum.org/art/collection/search/11325"
+        }
       },
       "finale": true
     }
