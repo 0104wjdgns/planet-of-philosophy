@@ -577,7 +577,7 @@
       var cr = [];
       if (credit) {
         ctx.font = font(300, 21);
-        cr = clampLines(ctx, wrap(ctx, credit, TW), 2, TW);
+        cr = clampLines(ctx, wrap(ctx, credit, TW), m.type ? 4 : 2, TW);
       }
       var textH = 62 + rowsHeight(rows) + (cr.length ? 34 + cr.length * 34 : 0) + 56;
       var room = BOT - TOP0 - textH;
@@ -671,9 +671,12 @@
 
   // 내가 고른 방어기제 카드: 아포리즘 카드의 크림 종이에 유형 설명 · 다루는 법 · 쓸모
   function typePage(ctx, R, t, paperStrong) {
-    var li = function (x) { return { t: "p", text: "· " + x }; };
-    var blocks = [{ t: "p", text: t.desc }, { t: "part", text: "다루는 법" }].concat(t.ways.map(li), [{ t: "part", text: "이 방식의 쓸모" }, { t: "p", text: t.gift }]);
-    return aphorismPage(ctx, R, { material: { label: "내가 고른 방어기제", type: true } }, 1, { parsed: { title: t.name, blocks: blocks } }, paperStrong);
+    var keys = [];
+    var cite = function (s) { return s.replace(/\{(\w+)\}/g, function (_, k) { if (keys.indexOf(k) < 0) keys.push(k); return ""; }); };
+    var li = function (x) { return { t: "p", text: "· " + cite(x) }; };
+    var blocks = [{ t: "p", text: cite(t.desc) }, { t: "part", text: "다루는 법" }].concat(t.ways.map(li), [{ t: "part", text: "이 방식의 쓸모" }, { t: "p", text: cite(t.gift) }]);
+    var src = "출처: " + keys.map(function (k) { return R.typeSources[k].short; }).join(" / ");
+    return aphorismPage(ctx, R, { material: { label: "내가 고른 방어기제", type: true, credit: { text: src } } }, 1, { parsed: { title: t.name, blocks: blocks } }, paperStrong);
   }
 
   // mats: 질문 순서대로 { parsed, img } (자료가 없으면 null) → [{ canvas, label }]
@@ -726,7 +729,7 @@
       texts.push(plainText(q.text), q.short || "", q.quote ? q.quote.text + q.quote.by : "");
       (q.fields || [{}]).forEach(function (f, fi) { texts.push(f.label || "", answers[fieldName(q, qi, fi)] || ""); });
     });
-    if (extra.type) texts.push("내가 고른 방어기제 다루는 법 이 방식의 쓸모", JSON.stringify(extra.type));
+    if (extra.type) texts.push("내가 고른 방어기제 다루는 법 이 방식의 쓸모", JSON.stringify(extra.type), "출처: / " + JSON.stringify(R.typeSources));
     return Promise.all([loadFonts(texts), loadLogo()]).then(function () {
       var scratch = document.createElement("canvas").getContext("2d");
       var pages = [{ label: "00_표지", draw: coverPage(scratch, R, name, null, extra) }];

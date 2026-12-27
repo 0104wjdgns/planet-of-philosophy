@@ -632,11 +632,14 @@
           n("span", { class: "type-name", text: t.name }),
           n("span", { class: "type-nick", text: t.nick })
         ]),
-        n("span", { class: "type-desc", text: t.desc })
+        n("span", { class: "type-desc", text: t.desc.replace(/\{\w+\}/g, "") })
       ]));
     });
     app.appendChild(list);
     app.appendChild(nudge);
+    var keys = [];
+    R.types.forEach(function (t) { (t.desc.match(/\w+(?=\})/g) || []).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); }); });
+    app.appendChild(sourceList(keys));
     typeNav(function () {
       if (!state.type && !VIEW) { nudge.style.display = "block"; nudge.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" }); return; }
       go(idx + 1);
@@ -645,30 +648,55 @@
   function typePaper(instant, kids) {
     app.appendChild(n("div", { class: "paper-stage" }, [n("article", { class: "paper type-paper" + (instant ? "" : " unfold") }, kids)]));
   }
-  function bullets(list) { return n("ul", { class: "type-list" }, list.map(function (x) { return n("li", { text: x }); })); }
+  // 유형 글 속 {키}는 round.json typeSources의 출처다. 화면에서는 나온 순서대로 번호를 달고 맨 아래에 목록을 적는다
+  function citer() {
+    var keys = [];
+    function put(el, s) {
+      s.split(/(\{\w+\})/).forEach(function (part) {
+        var m = /^\{(\w+)\}$/.exec(part);
+        if (!m) { if (part) el.appendChild(document.createTextNode(part)); return; }
+        if (keys.indexOf(m[1]) < 0) keys.push(m[1]);
+        el.appendChild(n("sup", { class: "src-n", text: (el.lastChild && el.lastChild.nodeName === "SUP" ? ", " : "") + (keys.indexOf(m[1]) + 1) }));
+      });
+      return el;
+    }
+    return {
+      p: function (s) { return put(n("p", { class: "m-p" }), s); },
+      bullets: function (list) { return n("ul", { class: "type-list" }, list.map(function (x) { return put(n("li"), x); })); },
+      list: function () { return sourceList(keys, true); }
+    };
+  }
+  function sourceList(keys, numbered) {
+    return n("div", { class: "src" }, [n("p", { class: "src-h", text: "출처" }), n(numbered ? "ol" : "ul", {}, keys.map(function (k) {
+      var s = R.typeSources[k];
+      return n("li", {}, [n("a", { href: s.url, target: "_blank", rel: "noopener noreferrer", text: s.text })]);
+    }))]);
+  }
   function renderTraits() {
-    var t = myType(), instant = typeHead("내가 고른 방어기제", qProgress(1) + 0.08);
+    var t = myType(), c = citer(), instant = typeHead("내가 고른 방어기제", qProgress(1) + 0.08);
     typePaper(instant, [
       n("p", { class: "m-part", text: t.nick }),
       n("h2", { class: "m-title", text: t.name }),
-      n("p", { class: "m-p", text: t.desc }),
-      n("p", { class: "m-part m-part-inline", text: "흔히 보이는 모습" }), bullets(t.signs),
-      n("p", { class: "m-part m-part-inline", text: "잘 나타나는 순간" }), n("p", { class: "m-p", text: t.when }),
-      n("p", { class: "m-back", text: "나와 닮은 점은 무엇이고, 다른 점은 무엇인가요?" })
+      c.p(t.desc),
+      n("p", { class: "m-part m-part-inline", text: "흔히 보이는 모습" }), c.bullets(t.signs),
+      n("p", { class: "m-part m-part-inline", text: "잘 나타나는 순간" }), c.p(t.when),
+      n("p", { class: "m-back", text: "나와 닮은 점은 무엇이고, 다른 점은 무엇인가요?" }),
+      c.list()
     ]);
-    app.appendChild(n("p", { class: "m-wait", text: "심리학에서 널리 알려진 설명을 쉽게 풀어 쓴 글이에요. 진단이 아니니 편하게 읽어 주세요." }));
+    app.appendChild(n("p", { class: "m-wait", text: "위 출처의 내용을 쉬운 우리말로 풀어 쓴 글이에요. 진단이 아니니 편하게 읽어 주세요." }));
     typeNav();
   }
   function renderWays() {
-    var t = myType(), instant = typeHead("이렇게 해 볼 수도 있어요", qProgress(4) + 0.02);
+    var t = myType(), c = citer(), instant = typeHead("이렇게 해 볼 수도 있어요", qProgress(4) + 0.02);
     typePaper(instant, [
       n("p", { class: "m-part", text: "내가 고른 방어기제" }),
       n("h2", { class: "m-title", text: t.name }),
-      n("p", { class: "m-part m-part-inline", text: "다루는 법" }), bullets(t.ways),
-      n("p", { class: "m-part m-part-inline", text: "이 방식의 쓸모" }), n("p", { class: "m-p", text: t.gift }),
-      n("p", { class: "m-back", text: "내가 적은 방법과 견주어 보고, 마음에 드는 것이 있으면 빌려 가세요." })
+      n("p", { class: "m-part m-part-inline", text: "다루는 법" }), c.bullets(t.ways),
+      n("p", { class: "m-part m-part-inline", text: "이 방식의 쓸모" }), c.p(t.gift),
+      n("p", { class: "m-back", text: "내가 적은 방법과 견주어 보고, 마음에 드는 것이 있으면 빌려 가세요." }),
+      c.list()
     ]);
-    app.appendChild(n("p", { class: "m-wait", text: "혼자 다루기 버거운 마음이라면 전문가와 이야기해 보는 것도 좋은 방법이에요." }));
+    app.appendChild(n("p", { class: "m-wait", text: "위 출처의 방법을 이 유형에 맞게 풀어 썼어요. 치료를 대신하지는 않아요. 혼자 다루기 버거운 마음이라면 전문가와 이야기해 보세요." }));
     typeNav();
   }
 
