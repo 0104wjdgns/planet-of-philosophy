@@ -11,7 +11,7 @@
   "use strict";
 
   var BASE = location.pathname.replace(/[^/]*$/, "");
-  var STORE_KEY = "planet-of-philosophy-on-defense-2"; // 질문을 차례 순서로 다시 짠 판 — 이전 답이 다른 질문에 섞이지 않게
+  var STORE_KEY = "planet-of-philosophy-on-defense-3"; // 질문을 차례 순서로 다시 짠 판 — 이전 답이 다른 질문에 섞이지 않게
 
   // 관리자 모드: 주소에 ?admin=1 을 붙여 한 번 열면 이 기기에서 켜지고, ?admin=0 이면 꺼진다.
   // 공개된 발제문 내용만 다루는 숨김 스위치일 뿐, 보안 장치는 아니다.
@@ -612,7 +612,7 @@
   }
   function renderTypes() {
     typeHead("방어기제 고르기", qProgress(1) + 0.06);
-    app.appendChild(n("p", { class: "question fade-up", text: "“이거 나다” 싶은 것을 하나 골라 주세요." }));
+    app.appendChild(n("p", { class: "question fade-up", text: "방금 떠올린 내 모습과 닮은 것을 하나 골라 주세요." }));
     app.appendChild(n("p", { class: "hint fade-up", text: "(여러 개가 떠오르면 오늘 이야기해 보고 싶은 것으로요. 누구나 몇 가지씩은 쓰고 있어요.)" }));
     var list = n("div", { class: "types", role: "radiogroup", "aria-label": "방어기제 열 가지" });
     var nudge = n("p", { class: "nudge", text: "하나를 골라 주세요. 잘 모르겠으면 맨 아래 칸도 좋아요." });
